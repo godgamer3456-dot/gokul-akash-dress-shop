@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashion Hub | Online Clothing Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">FASHION<span>HUB</span></a>
+
+  <div class="search">
+    <input id="searchInput" type="text"
+      placeholder="Search dresses, brands...">
+    <button onclick="renderProducts()">Search</button>
+  </div>
+
+  <div class="header-actions">
+    <button onclick="openLogin()">👤 Login</button>
+    <button onclick="showCart()">🛒 Cart
+      (<span id="cartCount">0</span>)
+    </button>
+  </div>
+</header>
+
+<nav class="navbar">
+  <a href="#" onclick="filterCategory('All')">Home</a>
+  <a href="#" onclick="filterCategory('Men')">Men</a>
+  <a href="#" onclick="filterCategory('Women')">Women</a>
+  <a href="#" onclick="filterCategory('Kids')">Kids</a>
+  <a href="#products">Shop All</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <p>NEW COLLECTION 2026</p>
+    <h1>Style That Defines You</h1>
+    <p>Discover the latest fashion for Men, Women & Kids.</p>
+    <button onclick="filterCategory('All')">
+      SHOP NOW →
+    </button>
+  </div>
+</section>
+
+<section class="categories">
+  <h2>Shop By Category</h2>
+
+  <div class="category-grid">
+    <div onclick="filterCategory('Men')">
+      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=500">
+      <h3>Men</h3>
+    </div>
+
+    <div onclick="filterCategory('Women')">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500">
+      <h3>Women</h3>
+    </div>
+
+    <div onclick="filterCategory('Kids')">
+      <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500">
+      <h3>Kids</h3>
+    </div>
+  </div>
+</section>
+
+<section class="products-section" id="products">
+  <h2>Explore Our Collection</h2>
+
+  <div class="filters">
+    <select id="categoryFilter" onchange="renderProducts()">
+      <option value="All">All Categories</option>
+      <option value="Men">Men</option>
+      <option value="Women">Women</option>
+      <option value="Kids">Kids</option>
+    </select>
+
+    <select id="brandFilter" onchange="renderProducts()">
+      <option value="All">All Brands</option>
+      <option value="Nike">Nike</option>
+      <option value="Puma">Puma</option>
+      <option value="Adidas">Adidas</option>
+      <option value="Levis">Levis</option>
+      <option value="Zara">Zara</option>
+      <option value="H&M">H&M</option>
+      <option value="Fashion Hub">Fashion Hub</option>
+    </select>
+
+    <select id="sortFilter" onchange="renderProducts()">
+      <option value="default">Sort By</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+
+  <div id="productGrid" class="product-grid"></div>
+</section>
+
+<!-- CART -->
+<div id="cartPanel" class="panel">
+  <div class="panel-header">
+    <h2>Shopping Cart</h2>
+    <button onclick="closeCart()">✕</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <h3>Total: ₹<span id="cartTotal">0</span></h3>
+
+  <button class="main-btn" onclick="showCheckout()">
+    Proceed to Checkout
+  </button>
+</div>
+
+<!-- LOGIN -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeLogin()">✕</button>
+    <h2>Welcome Back!</h2>
+    <p>Login to Fashion Hub</p>
+
+    <input id="loginName" type="text"
+      placeholder="Your Name" required>
+
+    <input id="loginEmail" type="email"
+      placeholder="Email Address" required>
+
+    <button class="main-btn" onclick="loginUser()">
+      Login
+    </button>
+
+    <p id="loginMessage"></p>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-content checkout-content">
+    <button class="close" onclick="closeCheckout()">✕</button>
+
+    <h2>Delivery Details</h2>
+
+    <form id="checkoutForm">
+      <input id="customerName" placeholder="Full Name" required>
+      <input id="customerPhone" type="tel"
+        pattern="[6-9][0-9]{9}" maxlength="10"
+        placeholder="10 Digit Mobile Number" required>
+
+      <textarea id="customerAddress"
+        placeholder="Full Delivery Address" required></textarea>
+
+      <input id="customerCity" placeholder="City" required>
+      <input id="customerPincode" maxlength="6"
+        pattern="[0-9]{6}" placeholder="PIN Code" required>
+
+      <label>Select Payment Method</label>
+      <select id="paymentMethod">
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="Pay at Store">Pay at Store</option>
+      </select>
+
+      <h3>Order Total: ₹<span id="checkoutTotal">0</span></h3>
+
+      <button class="main-btn" type="submit">
+        Place Order
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS -->
+<div id="successModal" class="modal">
+  <div class="modal-content">
+    <h2>🎉 Order Placed!</h2>
+    <p id="orderMessage">Thank you for shopping with us.</p>
+    <button class="main-btn" onclick="finishOrder()">Continue Shopping</button>
+  </div>
+</div>
+
+<footer>
+  <h2>FASHION HUB</h2>
+  <p>Your Style. Your Choice.</p>
+  <p>Men | Women | Kids</p>
+  <p>© 2026 Fashion Hub. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
